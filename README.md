@@ -14,7 +14,7 @@ A web application for downloading Pinterest pins, boards, and search results.
 
 ### Prerequisites
 
-- Python 3.7+
+- Python 3.9+
 - pip
 
 ### Setup
@@ -46,21 +46,11 @@ python app.py
 
 The application will be available at `http://localhost:5000`
 
-### Deploy to Vercel
+### Deployment
 
-1. Create a `vercel.json` file in the project root:
-```json
-{
-  "buildCommand": "pip install -r requirements.txt",
-  "outputDirectory": ".vercel/output"
-}
-```
+This is a Flask app served by Gunicorn via the `Procfile` (`web: gunicorn app:app`). Deploy it on any host that runs a Procfile, e.g. Render or Railway.
 
-2. Install Vercel CLI and deploy:
-```bash
-npm i -g vercel
-vercel
-```
+> Note: the Vercel deployment linked from this repo is no longer live (it returns 404), and the previous Vercel instructions in this README could not deploy this app — they had no Python runtime or entrypoint.
 
 ### Deploy to Heroku
 
